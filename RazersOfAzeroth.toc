@@ -20,6 +20,7 @@ Core.lua
 Locale.lua
 Style.lua
 Naga.lua
+Tartarus.lua
 Map.lua
 Config.lua
 HubEntry.lua

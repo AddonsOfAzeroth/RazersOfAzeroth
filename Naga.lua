@@ -1,5 +1,5 @@
--- Razers of Azeroth by DinX: the Razer bar. A bar laid out like the device you
--- use (a Naga side plate with 12, 6 or 2 buttons, or the Tartarus with 19 keys) with the plate's keys bound to it, Shift, Ctrl and Alt
+-- Razers of Azeroth by DinX: the Naga bar (the Tartarus has its own, Tartarus.lua). A bar laid out like the side plate you
+-- use (12, 6 or 2 buttons) with the plate's keys bound to it, Shift, Ctrl and Alt
 -- as extra pages (Synapse's Hypershift), the Naga key of a spell for Casters'
 -- rotation hint, a guard against Blizzard's bar paging on Shift + plate key, and
 -- a test screen (/naga test) that shows which key arrives and what it does.
@@ -26,9 +26,6 @@ local PLATES = {
 	["12"] = { rows = 4, cols = 3, layout = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 }, { 10, 11, 12 } } },
 	["6"] = { rows = 3, cols = 2, layout = { { 6, 1 }, { 5, 2 }, { 4, 3 } } },
 	["2"] = { rows = 2, cols = 1, layout = { { 1 }, { 2 } } },
-	-- Razer Tartarus: keys 01-05, 06-10, 11-15, 16-19 as on the keypad (the thumb
-	-- modifier is Synapse's Hypershift: set it to send Ctrl + the same keys)
-	tartarus = { rows = 4, cols = 5, layout = { { 1, 2, 3, 4, 5 }, { 6, 7, 8, 9, 10 }, { 11, 12, 13, 14, 15 }, { 16, 17, 18, 19 } } },
 }
 for _, p in pairs(PLATES) do
 	p.buttons = {} -- button numbers in grid order (top left to bottom right)
@@ -37,8 +34,7 @@ for _, p in pairs(PLATES) do
 	end
 end
 N.PLATES = PLATES
-local PAGE = 12 -- action slots in one page (a bigger device takes them from a pool)
-N.PLATE_ORDER = { "none", "12", "6", "2", "tartarus" }
+N.PLATE_ORDER = { "none", "12", "6", "2" }
 
 -- Keysets: which WoW key each Synapse button sends. "standard" is Synapse's
 -- default (1..9, 0, -, =), "numpad" is Num1..Num9, Num0, Num-, Num+, and
@@ -50,12 +46,6 @@ local KEYSETS = {
 		"NUMPAD0", "NUMPADMINUS", "NUMPADPLUS" },
 }
 local MOUSE_PLATE = { "BUTTON4", "BUTTON5" }
--- Tartarus: 19 keys WoW always sees as they are. Shift + numpad cannot be used
--- (with NumLock on Windows turns it into End, Down, ...), so keys 11-19 are the
--- other numpad keys and F13-F16, which nothing in WoW uses.
-local TARTARUS_KEYS = { "NUMPAD1", "NUMPAD2", "NUMPAD3", "NUMPAD4", "NUMPAD5", "NUMPAD6", "NUMPAD7", "NUMPAD8", "NUMPAD9",
-	"NUMPAD0", "NUMPADMINUS", "NUMPADPLUS", "NUMPADMULTIPLY", "NUMPADDIVIDE", "NUMPADDECIMAL", "F13", "F14", "F15", "F16" }
-N.TARTARUS_KEYS = TARTARUS_KEYS
 N.KEYSETS = KEYSETS
 N.KEYSET_ORDER = { "standard", "numpad", "learned" }
 
@@ -66,7 +56,6 @@ function N.KeyOf(plate, keyset, n, learned)
 		return type(k) == "string" and k ~= "" and k or false
 	end
 	if plate == "2" then return MOUSE_PLATE[n] or false end
-	if plate == "tartarus" then return TARTARUS_KEYS[n] or false end
 	return KEYSETS.standard[n] and (KEYSETS[keyset] or KEYSETS.standard)[n] or false
 end
 
@@ -123,21 +112,13 @@ end
 -- the pages in use: 1 (plain), and with pages on also Shift (2), Ctrl (3), Alt (4)
 function N:ActiveLayers()
 	if not cfg().layers then return { 1 } end
-	if self:Big() then return { 1, 3 } end -- Tartarus: plain and Ctrl (its thumb modifier)
 	if self:ShiftOn() then return { 1, 2, 3, 4 } end
 	return { 1, 3, 4 }
 end
 
 function N:Driver()
-	if self:Big() then return self.DRIVER_BIG end
 	if self:ShiftOn() then return self.DRIVER end
 	return self.DRIVER_NOSHIFT
-end
-
--- more buttons than one page of action slots holds (the Tartarus)
-function N:Big(plate)
-	plate = plate or self:Plate()
-	return plate ~= nil and #plate.buttons > PAGE
 end
 
 -- pages: no modifier, then Shift, Ctrl and Alt (Synapse's Hypershift sends these)
@@ -150,25 +131,10 @@ local LAYERS = {
 N.LAYERS = LAYERS
 N.DRIVER = "[mod:shift] 2; [mod:ctrl] 3; [mod:alt] 4; 1"
 N.DRIVER_NOSHIFT = "[mod:ctrl] 3; [mod:alt] 4; 1"
-N.DRIVER_BIG = "[mod:ctrl] 3; 1"
 -- first action slot of each page: Right Bar 2 (37-48), then the slots of bars 5, 6 and 7
 N.SLOTS = { 37, 145, 157, 169 }
--- the Tartarus (19 keys a layer) takes its slots in a row from the same slots:
--- plain 37-48 and 145-151, Ctrl 152-170 (a Naga plate keeps the pages above)
-local POOL = {}
-for s = 37, 48 do POOL[#POOL + 1] = s end
-for s = 145, 180 do POOL[#POOL + 1] = s end
-N.POOL = POOL
 
-local MAX = 19  -- buttons on the biggest device (Tartarus)
-
--- the action slot of button i on a layer (1 plain, 2 Shift, 3 Ctrl, 4 Alt)
-function N:SlotOf(layer, i, plate)
-	plate = plate or self:Plate()
-	if not self:Big(plate) then return self.SLOTS[layer] + i - 1 end
-	local pos = (layer == 3) and 1 or 0 -- Tartarus: plain, then Ctrl; Shift and Alt read the plain layer
-	return POOL[pos * #plate.buttons + i]
-end
+local MAX = 12
 local SIZE, GAP = 36, 4
 
 N.bound = {}     -- full key ("SHIFT-7") -> { index, layer } while the Naga bar holds it
@@ -337,7 +303,7 @@ function N:Build()
 	for i = 1, MAX do
 		local btn = LAB:CreateButton(950 + i, "NagasOfAzerothButton" .. i, header, buttonConfig())
 		for layer, first in ipairs(self.SLOTS) do
-			btn:SetState(layer, "action", first + i - 1) -- Apply sets the device's slots
+			btn:SetState(layer, "action", first + i - 1)
 		end
 		S:SkinButton(btn)
 		btn.nagaIndex = i
@@ -373,9 +339,6 @@ function N:Apply()
 		RegisterStateDriver(bar.header, "page", (on and c.layers) and self:Driver() or "1")
 		local n = on and #plate.keys or 0
 		for i, btn in ipairs(bar.buttons) do
-			if plate then
-				for layer = 1, #LAYERS do btn:SetState(layer, "action", self:SlotOf(layer, i, plate)) end
-			end
 			btn:ClearAllPoints()
 			if i <= n then
 				local row, col = self:Position(i, plate)
@@ -529,7 +492,7 @@ function N:KeyFor(name)
 	if not (name and plate and c.bar and self.bar and self.bar:IsShown()) then return end
 	for _, layer in ipairs(self:ActiveLayers()) do
 		for i, key in ipairs(plate.keys) do
-			if key and slotName(self:SlotOf(layer, i, plate)) == name then
+			if key and slotName(self.SLOTS[layer] + i - 1) == name then
 				return prettyKey(LAYERS[layer].mod .. key), self.bar.buttons[i], layer
 			end
 		end
@@ -541,6 +504,8 @@ function N:Suggest(name)
 	local text, btn
 	if cfg().rotationKey and name then
 		text, btn = self:KeyFor(name)
+		-- not on the Naga bar: maybe on the Tartarus bar
+		if not btn and NoA.Tartarus and NoA.Tartarus.KeyFor then text, btn = NoA.Tartarus:KeyFor(name) end
 	end
 	if self.glowBtn and self.glowBtn ~= btn then
 		if LBG then LBG.HideOverlayGlow(self.glowBtn) end
@@ -585,7 +550,7 @@ function N:Describe(full)
 	local b = self.bound[full]
 	local what, conflict
 	if b then
-		local n = slotName(self:SlotOf(b.layer, b.index))
+		local n = slotName(self.SLOTS[b.layer] + b.index - 1)
 		what = L["Razer bar"] .. ": " .. (n or L["empty slot"])
 		if blizz then
 			conflict = true
@@ -689,16 +654,13 @@ function N.PlateName(key)
 	if key == "12" then return L["12 buttons (3 wide, 4 high)"] end
 	if key == "6" then return L["6 buttons (2 wide, 3 high)"] end
 	if key == "2" then return L["2 buttons (mouse 4 above 5)"] end
-	if key == "tartarus" then return L["Razer Tartarus (19 keys)"] end
 	return L["None"]
 end
 local plateName = N.PlateName
 
-function N.KeysetName(key, plate)
-	plate = plate or (NoA.char and NoA.char.plate)
-	if key == "learned" then return L["Learned"] end
-	if plate == "tartarus" then return L["Numpad and F13 to F16"] end
+function N.KeysetName(key)
 	if key == "numpad" then return L["Numpad (Num1 to Num+)"] end
+	if key == "learned" then return L["Learned"] end
 	return L["Standard (1 to =)"]
 end
 
@@ -1016,14 +978,14 @@ end
 local function serial(t)
 	if type(t) ~= "table" then return "" end
 	local out = {}
-	for n = 1, MAX do out[n] = type(t[n]) == "string" and t[n] or "" end
+	for n = 1, 12 do out[n] = type(t[n]) == "string" and t[n] or "" end
 	return table.concat(out, ",")
 end
 
 local function learnedSig(l)
 	if type(l) ~= "table" then return "" end
 	local out = {}
-	for _, p in ipairs({ "12", "6", "2", "tartarus" }) do out[#out + 1] = p .. ":" .. serial(l[p]) end
+	for _, p in ipairs({ "12", "6", "2" }) do out[#out + 1] = p .. ":" .. serial(l[p]) end
 	return table.concat(out, ";")
 end
 

@@ -94,7 +94,7 @@ function M:Cell(layer, i, hover)
 	local cell = { key = key, full = full, label = Nm.PrettyKey(full), button = plate.buttons[i] }
 	local b = Nm.bound[full]
 	if b then
-		local slot = Nm:SlotOf(b.layer, b.index)
+		local slot = Nm.SLOTS[b.layer] + b.index - 1
 		cell.onBar = true
 		cell.bar = Nm.SlotName(slot)
 		cell.barIcon = Nm.SlotIcon(slot)

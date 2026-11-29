@@ -103,10 +103,7 @@ end
 local function keysets()
 	local Nm = NoA.Naga
 	local out = {}
-	for _, k in ipairs(Nm.KEYSET_ORDER) do
-		-- the Tartarus has one standard set (numpad and F13-F16): no separate numpad choice
-		if not (k == "numpad" and NoA.char.plate == "tartarus") then out[#out + 1] = { k, Nm.KeysetName(k) } end
-	end
+	for _, k in ipairs(Nm.KEYSET_ORDER) do out[#out + 1] = { k, Nm.KeysetName(k) } end
 	return out
 end
 
@@ -168,8 +165,8 @@ end
 
 function C:Build(p)
 	p:Header("Razer")
-	p:Note(L["Pick your Razer device: a Naga side plate or the Tartarus. The bar, its key bindings and the pages follow at once (after combat when you are fighting)."])
-	p:Choice(L["Device"], plates(), function() return NoA.char.plate end, function(v) NoA:SetPlate(v) end)
+	p:Note(L["Pick the side plate on your Naga (the Tartarus has its own bar below). The bar, its key bindings and the pages follow at once (after combat when you are fighting)."])
+	p:Choice(L["Naga side plate"], plates(), function() return NoA.char.plate end, function(v) NoA:SetPlate(v) end)
 	-- which keys the Synapse buttons send: standard, numpad, or what the learn mode recorded
 	p:Choice(L["Keys"], keysets(), function() return NoA.Naga:Keyset() end, setKeyset)
 	p:Button(L["Learn my buttons"], function()
@@ -185,7 +182,18 @@ function C:Build(p)
 	self.shiftNote = p:Note(L["Numpad keys: NumLock turns Shift + Num into other keys, so the Shift page is off. Use Ctrl and Alt in Hypershift."])
 	p:Check(L["Razer key in the rotation hint"], L["Casters of Azeroth: when the suggested spell is on the Razer bar, its key shows big under the hint (e.g. 7 or Shift 7) and that button glows."], opt("rotationKey"))
 	p:Check(L["Block bar-page switching on plate keys"], L["Blizzard binds Shift + 1 to 6 to its action bar pages. On the plate keys those go to the Razer bar's own pages, or do nothing; the rest of your keyboard keeps them."], opt("blockPaging"))
-	p:Note(L["The Razer bar uses action slots 37-48 (Blizzard's Right Bar 2) and, for Shift, Ctrl and Alt, the slots of Blizzard's bars 5, 6 and 7 (the Tartarus: plain 37-48 and 145-151, Ctrl 152-170). /razer unlock to drag it."])
+	p:Note(L["The Razer bar uses action slots 37-48 (Blizzard's Right Bar 2) and, for Shift, Ctrl and Alt, the slots of Blizzard's bars 5, 6 and 7. /razer unlock to drag it."])
+
+	-- Razer Tartarus: its own bar and keys, next to a Naga
+	local Tt = NoA.Tartarus
+	local function tart(k)
+		return function() return Tt.Cfg()[k] end, function(v) Tt.Cfg()[k] = v NoA:Fire("SETTINGS", "tartarus") end
+	end
+	p:Header("Razer Tartarus")
+	p:Note(L["Its own bar shaped like the keypad (5, 5, 5 and 4 keys) with its own keys, so it works next to a Naga. Drag spells, items or macros on it; Shift-drag takes them off."])
+	p:Check(L["Tartarus bar"], nil, tart("enabled"))
+	p:Check("   " .. L["Hypershift block (the thumb modifier, key 20)"], L["A second block in the same shape for the Hypershift layer."], tart("hyper"))
+	p:Note(L["Set these keys in Synapse: 01-05 Ctrl+Shift+1 to 5, 06-10 Ctrl+Shift+Q W E R T, 11-15 Ctrl+Shift+A S D F G, 16-19 Ctrl+Shift+Z X C V. Key 20: Hypershift, and in that layer the same keys with Alt+Ctrl+Shift. WoW uses none of these."])
 
 	-- Healers of Azeroth: its hover keys, with the same plate when you like
 	p:Header("Healers of Azeroth")

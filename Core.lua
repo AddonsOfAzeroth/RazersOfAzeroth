@@ -1,7 +1,7 @@
 -- Razers of Azeroth by DinX: Razer support for the "of Azeroth" family (it was
--- Nagas of Azeroth). The Naga (12, 6 or 2 button side plate) and the Tartarus
--- (19 keys): a bar laid out like the device, Shift/Ctrl/Alt pages, a test screen,
--- the key map (what every key does) and its export for the website.
+-- Nagas of Azeroth). The Naga (12, 6 or 2 button side plate: Naga.lua) and the
+-- Tartarus (19 keys and a Hypershift layer: Tartarus.lua), each with its own bar,
+-- so both can be used at once; a test screen, the key map and its export.
 -- The saved variables keep their old names (NagasOfAzerothDB, NagasOfAzerothCharDB). Your own key
 -- presses only: one press is one cast, the add-on never casts by itself.
 local ADDON, ns = ...
@@ -130,7 +130,7 @@ function NoA:SetFramesLocked(locked)
 	self:Fire("SETTINGS", "bars")
 end
 
--- choose a device: "none", "12", "6" or "2" (Naga side plates) or "tartarus" (the bar follows out of combat)
+-- choose a Naga side plate: "none", "12", "6" or "2" (the bar follows out of combat)
 function NoA:SetPlate(plate)
 	if not (self.Naga and self.Naga.PLATES[plate]) and plate ~= "none" then return end
 	self.char.plate = plate
