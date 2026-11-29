@@ -7,7 +7,7 @@ Healers of Azeroth (hover keys) are optional: when they are loaded, Razers works
 
 ## 1. Pick the plate
 
-`/razer` (or Esc > Options > AddOns > **Razer**) > **Device**: None, a Naga side plate with 12, 6 or 2 buttons, or Razer Tartarus (19 keys).
+`/razer` (or Esc > Options > AddOns > **Razer**) > **Naga side plate**: None, 12 buttons, 6 buttons or 2 buttons. The Tartarus has its own bar (section 13).
 The Razer bar, its keys and its pages change at once (after combat if you are fighting).
 Type `/razer unlock` to drag the bar, `/razer lock` when done. Drag spells onto it like any action bar.
 
@@ -200,32 +200,33 @@ from Casters. Spells stay where they were (the same action slots).
 
 ## 13. Razer Tartarus
 
-Pick **Razer Tartarus (19 keys)** under **Device**. Its keys are 01 to 19, 5 wide and 4 high:
-01-05 / 06-10 / 11-15 / 16-19. The thumb modifier key is Synapse's Hypershift.
+The Tartarus is not a plate: it has **its own bar**, next to the Naga bar, so a Naga and a Tartarus work at the same time.
+Turn it on with **Tartarus bar** (page Razer, section "Razer Tartarus"; off by default).
 
-Under **Keys** the Tartarus offers **Numpad and F13 to F16** and **Learned**. Set Synapse like this:
+- Shape: like the keypad, 5, 5, 5 and 4 keys, the left column (01, 06, 11, 16) a little lower, as on the device.
+- A second block in the same shape for the **Hypershift layer** (key 20, the thumb modifier), titled "Hypershift (key 20)".
+  **Hypershift block (the thumb modifier, key 20)** hides or shows it (on by default).
+- Labels: "1", "Q" and so on; the Hypershift block shows "H1", "HQ".
+- Each key has its own button, with no page switching, so a key with Ctrl+Shift never lands on another layer.
 
-| Keys | What to set in Synapse |
-|---|---|
-| 01-10 | Num1 ... Num9, Num0 |
-| 11-15 | Num-, Num+, Num*, Num/, Num. |
-| 16-19 | F13, F14, F15, F16 |
-| Modifier key | Hypershift; in the Hypershift layer the same 19 keys, each with Ctrl |
+Set these keys in Synapse (WoW binds none of them, and they never clash with a Naga, standard or numpad):
 
-Why not Shift, or Ctrl+Shift+letters:
+| Tartarus | Key | Hypershift layer |
+|---|---|---|
+| 01-05 | Ctrl+Shift+1 ... 5 | Alt+Ctrl+Shift+1 ... 5 |
+| 06-10 | Ctrl+Shift+Q W E R T | Alt+Ctrl+Shift+Q W E R T |
+| 11-15 | Ctrl+Shift+A S D F G | Alt+Ctrl+Shift+A S D F G |
+| 16-19 | Ctrl+Shift+Z X C V | Alt+Ctrl+Shift+Z X C V |
 
-- With NumLock on, Windows turns Shift + Num into End, the arrow keys and so on, so WoW never sees it.
-- Keys that carry a built-in modifier make the bar and Healers of Azeroth think a modifier layer is pressed.
-- So: 19 keys WoW sees without any modifier, plus one Ctrl layer.
-- Your own keys work too: use the learn mode (**Learn my buttons**).
+Key 20 is Hypershift. That gives 38 spells.
 
-Two layers on the Tartarus: plain and Ctrl. Action slots: plain 37-48 and 145-151, Ctrl 152-170.
-A Naga plate keeps its old pages, so its spells stay where they were.
+Filling it: drag spells, items or macros onto the buttons; Shift-drag takes one off; a click while something is on the
+cursor places it. No drops in combat. Saved per character. Move it with `/razer unlock` (frame "Tartarus bar").
 
-Healers of Azeroth's hover keys work on the 19 keys too, with Ctrl and Alt layers.
+With Casters of Azeroth the rotation hint also finds spells on the Tartarus bar ("Q" or "Hyper Q") and that button glows.
 
-Not tested in game yet: check with `/razer test` whether WoW Forever sees F13 to F16. If those keys
-do not arrive, use the learn mode with other keys.
+Not yet: the test screen and the Razer map do not show the Tartarus. Not tested in game yet.
+Healers of Azeroth's hover keys do not use the Tartarus (that may come later).
 
 ## 14. Coming from Nagas of Azeroth
 
