@@ -18,6 +18,7 @@ local LBG = LibStub("LibButtonGlow-1.0", true)
 
 local SIZE, GAP = 36, 4
 local STAGGER = 10 -- the left column sits this much lower
+local TITLE = 16   -- room for a block's title above it
 T.ROWS = { { 1, 2, 3, 4, 5 }, { 6, 7, 8, 9, 10 }, { 11, 12, 13, 14, 15 }, { 16, 17, 18, 19 } }
 T.COUNT = 19
 T.BASE = { "1", "2", "3", "4", "5", "Q", "W", "E", "R", "T", "A", "S", "D", "F", "G", "Z", "X", "C", "V" }
@@ -108,7 +109,7 @@ end
 -- Buttons
 ---------------------------------------------------------------------------
 local function keyLabel(layer, i)
-	return (layer == 2 and "H" or "") .. T.BASE[i]
+	return T.BASE[i] -- the block's title says Ctrl+Shift or Alt+Ctrl+Shift
 end
 
 -- the key as people read it: "Ctrl Shift Q", "Alt Ctrl Shift Q"
@@ -185,12 +186,10 @@ function T:Build()
 	for layer = 1, 2 do
 		local block = CreateFrame("Frame", nil, bar)
 		block:SetSize(5 * (SIZE + GAP) - GAP, 4 * (SIZE + GAP) - GAP + STAGGER)
-		if layer == 2 then
-			block.title = S:Font(block, 10)
-			block.title:SetPoint("BOTTOMLEFT", block, "TOPLEFT", 0, 2)
-			block.title:SetText(L["Hypershift (key 20)"])
-			block.title:SetTextColor(unpack(S.colors.muted))
-		end
+		block.title = S:Font(block, 11)
+		block.title:SetPoint("BOTTOMLEFT", block, "TOPLEFT", 0, 3)
+		block.title:SetText(layer == 1 and L["Ctrl+Shift + key"] or L["Alt+Ctrl+Shift + key (Hypershift, key 20)"])
+		block.title:SetTextColor(unpack(S.colors.accent))
 		for r, row in ipairs(self.ROWS) do
 			for col, i in ipairs(row) do
 				local b = newButton(block, ("RazersOfAzerothTartarus%d_%d"):format(layer, i))
@@ -237,11 +236,11 @@ function T:Apply()
 	local hyper = c.hyper and true or false
 	bar.blocks[2]:SetShown(hyper)
 	bar.blocks[1]:ClearAllPoints()
-	bar.blocks[1]:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, 0)
+	bar.blocks[1]:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, -TITLE)
 	bar.blocks[2]:ClearAllPoints()
-	bar.blocks[2]:SetPoint("TOPLEFT", bar.blocks[1], "BOTTOMLEFT", 0, -16)
+	bar.blocks[2]:SetPoint("TOPLEFT", bar.blocks[1], "BOTTOMLEFT", 0, -TITLE - 4)
 	local w, h = 5 * (SIZE + GAP) - GAP, 4 * (SIZE + GAP) - GAP + STAGGER
-	bar:SetSize(w, hyper and (h * 2 + 16) or h)
+	bar:SetSize(math.max(w, 230), hyper and (2 * (h + TITLE) + 4) or (h + TITLE))
 	for layer = 1, 2 do
 		for i = 1, self.COUNT do
 			local b = bar.buttons[layer][i]

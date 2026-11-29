@@ -56,7 +56,8 @@ for k, v in pairs({
 	["Naga side plate"] = "Naga-zijplaat",
 	-- Razer Tartarus
 	["Tartarus bar"] = "Tartarus-balk",
-	["Hypershift (key 20)"] = "Hypershift (toets 20)",
+	["Ctrl+Shift + key"] = "Ctrl+Shift + toets",
+	["Alt+Ctrl+Shift + key (Hypershift, key 20)"] = "Alt+Ctrl+Shift + toets (Hypershift, toets 20)",
 	["Hypershift block (the thumb modifier, key 20)"] = "Hypershift-blok (de duimmodifier, toets 20)",
 	["A second block in the same shape for the Hypershift layer."] = "Een tweede blok in dezelfde vorm voor de Hypershift-laag.",
 	["Its own bar shaped like the keypad (5, 5, 5 and 4 keys) with its own keys, so it works next to a Naga. Drag spells, items or macros on it; Shift-drag takes them off."] = "Een eigen balk in de vorm van het toetsenblok (5, 5, 5 en 4 toetsen) met eigen toetsen, zodat hij naast een Naga werkt. Sleep er spreuken, voorwerpen of macro's op; Shift-slepen haalt ze eraf.",

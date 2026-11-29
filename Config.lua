@@ -1,5 +1,5 @@
--- Nagas of Azeroth by DinX: the "Razer Naga" panel in Blizzard's settings
--- (Esc > Options > AddOns > Razer Naga, or /naga). When Casters of Azeroth is
+-- Razers of Azeroth by DinX: the "Razer" panel in Blizzard's settings
+-- (Esc > Options > AddOns > Razer, or /razer), scrollable. When Casters of Azeroth is
 -- loaded, its settings window gets a short page with a button to this panel.
 local _, ns = ...
 local NoA = ns.NoA
@@ -245,9 +245,18 @@ function C:Register()
 	local panel = CreateFrame("Frame")
 	panel:Hide()
 	panel.name = "Razer"
-	local p = setmetatable({ frame = panel, y = -16, widgets = {} }, Page)
+	-- the page scrolls (mouse wheel or the bar on the right), so it fits on any screen
+	local scroll = CreateFrame("ScrollFrame", "RazersOfAzerothSettingsScroll", panel, "UIPanelScrollFrameTemplate")
+	scroll:SetPoint("TOPLEFT", 0, -4)
+	scroll:SetPoint("BOTTOMRIGHT", -26, 4)
+	local content = CreateFrame("Frame", nil, scroll)
+	content:SetSize(660, 400)
+	scroll:SetScrollChild(content)
+	local p = setmetatable({ frame = content, y = -16, widgets = {} }, Page)
 	self.page = p
 	self:Build(p)
+	content:SetHeight(math.max(400, -p.y + 24))
+	self.scroll = scroll
 	panel:SetScript("OnShow", function() C:Refresh() end)
 	self.panel = panel
 	if Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory then
