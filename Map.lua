@@ -1,4 +1,4 @@
--- Nagas of Azeroth by DinX: the Naga map. One look at what every key of your
+-- Razers of Azeroth by DinX: the key map (Naga; the Tartarus is in the export). One look at what every key of your
 -- side plate does, per layer (plain, Shift, Ctrl, Alt): the Naga bar slot, the
 -- Healers of Azeroth hover spell, or else Blizzard's own key binding. Red = a
 -- clash. Display only: this window never casts and is not a secure frame.
@@ -27,6 +27,14 @@
 --         },
 --       },
 --       shift = { ... }, ctrl = { ... }, alt = { ... },
+--     },
+--     tartarus = {               -- only while the Tartarus bar is on (Tartarus.lua)
+--       hyper = true,            -- the Hypershift block is on
+--       layers = {               -- "1" = Ctrl+Shift keys, "2" = the Hypershift layer (Alt+Ctrl+Shift)
+--         ["1"] = {              -- Tartarus key number "1".."19" (rows 1-5 / 6-10 / 11-15 / 16-19)
+--           ["6"] = { bar = "Frostbolt", barIcon = 135846, key = "CTRL-SHIFT-Q" },
+--         },
+--       },
 --     },
 --   }
 --
@@ -119,6 +127,7 @@ function M:Build()
 	local c = NoA.char
 	local map = { plate = c.plate or "none", keyset = Nm:Keyset(), buttons = {}, updated = time(),
 		class = select(2, UnitClass("player")), layers = {} }
+	self:AddTartarus(map)
 	local plate = Nm:Plate()
 	if not plate then return map end
 	for i, n in ipairs(plate.buttons) do
@@ -140,6 +149,25 @@ function M:Build()
 		if next(cells) then map.layers[l.key] = cells end
 	end
 	return map
+end
+
+-- the Tartarus bar in the export, while it is on
+function M:AddTartarus(map)
+	local Tt = NoA.Tartarus
+	local tc = Tt and Tt.Cfg and Tt.Cfg()
+	if not (tc and tc.enabled) then return end
+	local t = { hyper = tc.hyper and true or false, layers = {} }
+	for _, layer in ipairs(Tt:Layers()) do
+		local cells = {}
+		for i = 1, Tt.COUNT do
+			local e = tc.spells[layer] and tc.spells[layer][i]
+			if type(e) == "table" and e.name then
+				cells[tostring(i)] = { bar = e.name, barIcon = Tt.Icon(e), key = Tt:Key(layer, i) }
+			end
+		end
+		if next(cells) then t.layers[tostring(layer)] = cells end
+	end
+	map.tartarus = t
 end
 
 -- write the map to the saved variables (out of combat; at logout always)
