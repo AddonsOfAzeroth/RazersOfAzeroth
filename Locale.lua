@@ -102,7 +102,7 @@ for k, v in pairs({
 	["Arrived: %s"] = "Aangekomen: %s",
 	["Press a Razer button."] = "Druk een Razer-knop in.",
 	["No device chosen: pick one in the Razer settings (/razer)."] = "Geen toestel gekozen: kies er een in de Razer-instellingen (/razer).",
-	["Not on the plate:"] = "Niet op de plaat:",
+	["Not on the Naga plate (Tartarus and other keys):"] = "Niet op de Naga-plaat (Tartarus en andere toetsen):",
 	["empty slot"] = "leeg vakje",
 	["nothing"] = "niets",
 	["click %s"] = "klik %s",

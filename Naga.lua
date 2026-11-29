@@ -556,6 +556,13 @@ function N:Describe(full)
 			conflict = true
 			what = what .. "  |  " .. L["also %s (the Razer bar wins while it is on)"]:format(bindingName(blizz))
 		end
+	elseif NoA.Tartarus and NoA.Tartarus.bound and NoA.Tartarus.bound[full] then
+		-- a Tartarus key: its button and what is on it
+		local Tt = NoA.Tartarus
+		local tb = Tt.bound[full]
+		local e = Tt.Cfg().spells[tb.layer] and Tt.Cfg().spells[tb.layer][tb.index]
+		what = L["Tartarus %02d"]:format(tb.index) .. (tb.layer == 2 and " (Hypershift)" or "") .. ": "
+			.. (type(e) == "table" and e.name or L["empty slot"])
 	elseif self.blocked[full] then
 		what = L["nothing (bar paging blocked)"]
 	else
@@ -796,7 +803,7 @@ function N:PaintTest()
 		for _, full in ipairs(list) do lines[#lines + 1] = "|cffff4d4d" .. self:PagingHint(full) .. "|r" end
 	end
 	if #t.offPlate > 0 then
-		lines[#lines + 1] = L["Not on the plate:"]
+		lines[#lines + 1] = L["Not on the Naga plate (Tartarus and other keys):"]
 		for _, d in ipairs(t.offPlate) do lines[#lines + 1] = d.label .. " > " .. d.what end
 	end
 	f.off:SetText(table.concat(lines, "\n"))
