@@ -1,18 +1,18 @@
-# Razer Naga V2 Pro with Nagas of Azeroth
+# Razer Naga V2 Pro and Razer Tartarus with Razers of Azeroth
 
-Source text for the manual. Nagas of Azeroth by DinX.
+Source text for the manual. Razers of Azeroth (formerly Nagas of Azeroth) by DinX.
 
-Nagas of Azeroth works on its own. Casters of Azeroth (rotation hint) and
-Healers of Azeroth (hover keys) are optional: when they are loaded, Nagas works with them.
+Razers of Azeroth works on its own. Casters of Azeroth (rotation hint) and
+Healers of Azeroth (hover keys) are optional: when they are loaded, Razers works with them.
 
 ## 1. Pick the plate
 
-`/naga` (or Esc > Options > AddOns > **Razer Naga**) > **Side plate**: None, 12 buttons, 6 buttons or 2 buttons.
-The Naga bar, its keys and its pages change at once (after combat if you are fighting).
-Type `/naga unlock` to drag the bar, `/naga lock` when done. Drag spells onto it like any action bar.
+`/razer` (or Esc > Options > AddOns > **Razer**) > **Device**: None, a Naga side plate with 12, 6 or 2 buttons, or Razer Tartarus (19 keys).
+The Razer bar, its keys and its pages change at once (after combat if you are fighting).
+Type `/razer unlock` to drag the bar, `/razer lock` when done. Drag spells onto it like any action bar.
 
-The panel shows a small picture of the plate with its keys. Commands: `/naga` or `/noa`
-(settings), `/naga map` (the Naga map), `/naga test` (the test screen). `/coa naga` in
+The panel shows a small picture of the plate with its keys. Commands: `/razer` or `/razers`
+(settings; `/naga` and `/noa` still work), `/razer map` (the Razer map), `/razer test` (the test screen). `/coa naga` in
 Casters of Azeroth still opens the test screen.
 
 ## 2. Synapse: the buttons and the keys they send
@@ -42,8 +42,8 @@ action bar, and Blizzard's bar paging (Shift + 1 to 6) never gets in the way.
 Keep NumLock on.
 
 With the standard keys, the keyboard keys 1 to = and the Naga send the same keys. While the
-Naga bar is on, those keys press the Naga bar, not your main action bar. The add-on tells you
-in chat which keys it takes over; turn the Naga bar off and they go back.
+Razer bar is on, those keys press the Razer bar, not your main action bar. The add-on tells you
+in chat which keys it takes over; turn the Razer bar off and they go back.
 
 Each button sends exactly one key. Do not map a button to a macro or a key sequence.
 
@@ -67,7 +67,7 @@ In the panel, **Shift, Ctrl and Alt: extra pages** must be on. Then:
 - Ctrl = page 3
 - Alt = page 4
 
-The labels on the Naga bar show the page you are on (S7, C7, A7; with numpad keys N7, CN7, AN7).
+The labels on the Razer bar show the page you are on (S7, C7, A7; with numpad keys N7, CN7, AN7).
 
 ### Blizzard's bar paging
 
@@ -76,12 +76,12 @@ next/previous page). Pressed on the Naga, Shift + a side button would then switc
 main bar to another page. **Block bar-page switching on plate keys** (on by default) stops that
 on the keys of your plate:
 
-- Naga bar on with pages: Shift + key presses the Naga bar's Shift page.
-- Pages off, or the Naga bar off: Shift + key does nothing.
+- Razer bar on with pages: Shift + key presses the Razer bar's Shift page.
+- Pages off, or the Razer bar off: Shift + key does nothing.
 - Keys that are not on your plate keep Blizzard's paging. Plate "None" or the option off: everything is as before.
 - This only matters for the standard keys: numpad keys do not page.
 
-The test screen and the Naga map show such keys in red: "Shift+1 switches your action bar page".
+The test screen and the Razer map show such keys in red: "Shift+1 switches your action bar page".
 
 ## 4. Healers of Azeroth: hover keys
 
@@ -89,7 +89,7 @@ With Healers of Azeroth loaded, the panel also shows its hover plate and its
 **Shift, Ctrl and Alt** check. They are saved in Healers of Azeroth itself.
 **Same plate and keys for Healers** (on by default) keeps both the same: plate, keys (learned keys
 too) and the Shift page. Change one and the other follows. Healers of Azeroth also has its own
-**Razer Naga keys** choice (standard or numpad) for people without Nagas of Azeroth.
+**Razer Razer keys** choice (standard or numpad) for people without Razers of Azeroth.
 
 Healers keeps its hover spells per Synapse button number, so when you change the keys, what
 button 3 did stays on button 3, whatever key it sends now.
@@ -109,17 +109,17 @@ One press must send one key, once.
 
 Do **not** use Synapse macros that send more than one key per press,
 and no timed sequences. One press = one action. Anything else can count as
-automation and put your account at risk of a ban. Nagas of Azeroth itself
+automation and put your account at risk of a ban. Razers of Azeroth itself
 never casts anything for you: it only shows which key to press.
 
-## 8. Check the setup with /naga test
+## 8. Check the setup with /razer test
 
-Type `/naga test` (or **Test screen** in the panel or on the Naga map). You see the grid of your plate.
+Type `/razer test` (or **Test screen** in the panel or on the Razer map). You see the grid of your plate.
 
 - Press each Naga button: its cell lights up and shows the key that arrived (with Shift, Ctrl or Alt)
-  and what it does now (the spell on the Naga bar, a Blizzard key binding, or "nothing").
+  and what it does now (the spell on the Razer bar, a Blizzard key binding, or "nothing").
 - Mouse buttons 4 and 5: click them over the test window.
-- A **red** cell: that key also has a Blizzard key binding (the Naga bar wins while it is on),
+- A **red** cell: that key also has a Blizzard key binding (the Razer bar wins while it is on),
   or Shift/Ctrl/Alt + that key switches Blizzard's action bar page.
 - **Not on the plate**: a key arrived that does not belong to your plate. Check Synapse's mapping for that button.
 - Your keys keep working while the screen is open; it never casts anything. Esc or X closes it.
@@ -138,29 +138,29 @@ Not sure what Synapse sends? Click **Learn my buttons** (in the test screen or t
 - While learning, the keys stop at the window: nothing reaches your bars and nothing is cast.
 - At the end the keys are saved for that plate and **Keys** switches to **Learned**.
 
-## 9. The Naga map
+## 9. The Razer map
 
-Type `/naga map` (or **Naga map** in the panel or the test screen). It shows your plate as a grid,
+Type `/razer map` (or **Razer map** in the panel or the test screen). It shows your plate as a grid,
 with a tab per layer: Plain, Shift, Ctrl, Alt. Each cell shows the key, an icon and what the key does:
 
-- **blue**: the Naga bar slot (spell, item or macro);
+- **blue**: the Razer bar slot (spell, item or macro);
 - **green**: the Healers of Azeroth hover spell (while your mouse is on a group frame);
 - **grey**: Blizzard's own key binding, when neither of the above applies;
-- **red** edge: a clash (a Blizzard binding under a Naga bar key, or bar paging).
+- **red** edge: a clash (a Blizzard binding under a Razer bar key, or bar paging).
 
 The map only shows; it never casts and can be opened at any time, also in combat.
-Without Healers of Azeroth it shows the Naga bar and Blizzard's bindings only.
+Without Healers of Azeroth it shows the Razer bar and Blizzard's bindings only.
 
 ## 10. The rotation hint (Casters of Azeroth)
 
-When the spell Casters' rotation helper suggests is on the Naga bar, the hint shows its Naga key big
+When the spell Casters' rotation helper suggests is on the Razer bar, the hint shows its Razer key big
 under the icon (for example `7` or `Shift 7`) and that Naga button glows.
-Turn it off with **Naga key in the rotation hint**.
+Turn it off with **Razer key in the rotation hint**.
 
 ## 11. Export for the website and printing
 
 The same map is saved per character, so the Windows uploader can read it after `/reload` or logout:
-`WTF\Account\<account>\<realm>\<character>\SavedVariables\NagasOfAzeroth.lua`, variable
+`WTF\Account\<account>\<realm>\<character>\SavedVariables\RazersOfAzeroth.lua`, variable
 `NagasOfAzerothCharDB.map`. It is refreshed out of combat when the bar, the bindings or the plate
 change, and at logout.
 
@@ -176,7 +176,7 @@ NagasOfAzerothCharDB.map = {
   layers = {                 -- [""] = plain, shift, ctrl, alt; only layers with cells
     [""] = {
       ["NUMPAD1"] = {        -- the WoW key: "1".."=", "NUMPAD1".."NUMPADPLUS", "BUTTON4", ...
-        bar = "Healing Wave", barIcon = 136052,             -- Naga bar slot
+        bar = "Healing Wave", barIcon = 136052,             -- Razer bar slot
         hover = "Lesser Healing Wave", hoverIcon = 136043,  -- Healers of Azeroth hover key
         bind = "ACTIONBUTTON1",                             -- Blizzard's own binding
         clash = true,                                       -- only with a clash
@@ -194,6 +194,40 @@ the Synapse button number) and the number in the plate's grid (section 2).
 
 ## 12. Coming from Casters of Azeroth
 
-The Naga bar used to be part of Casters of Azeroth. Turn on **Nagas of Azeroth** in the AddOns list;
+The Razer bar used to be part of Casters of Azeroth. Turn on **Razers of Azeroth** in the AddOns list;
 on its first start for a character it takes over the plate, the bar settings and the bar position
 from Casters. Spells stay where they were (the same action slots).
+
+## 13. Razer Tartarus
+
+Pick **Razer Tartarus (19 keys)** under **Device**. Its keys are 01 to 19, 5 wide and 4 high:
+01-05 / 06-10 / 11-15 / 16-19. The thumb modifier key is Synapse's Hypershift.
+
+Under **Keys** the Tartarus offers **Numpad and F13 to F16** and **Learned**. Set Synapse like this:
+
+| Keys | What to set in Synapse |
+|---|---|
+| 01-10 | Num1 ... Num9, Num0 |
+| 11-15 | Num-, Num+, Num*, Num/, Num. |
+| 16-19 | F13, F14, F15, F16 |
+| Modifier key | Hypershift; in the Hypershift layer the same 19 keys, each with Ctrl |
+
+Why not Shift, or Ctrl+Shift+letters:
+
+- With NumLock on, Windows turns Shift + Num into End, the arrow keys and so on, so WoW never sees it.
+- Keys that carry a built-in modifier make the bar and Healers of Azeroth think a modifier layer is pressed.
+- So: 19 keys WoW sees without any modifier, plus one Ctrl layer.
+- Your own keys work too: use the learn mode (**Learn my buttons**).
+
+Two layers on the Tartarus: plain and Ctrl. Action slots: plain 37-48 and 145-151, Ctrl 152-170.
+A Naga plate keeps its old pages, so its spells stay where they were.
+
+Healers of Azeroth's hover keys work on the 19 keys too, with Ctrl and Alt layers.
+
+Not tested in game yet: check with `/razer test` whether WoW Forever sees F13 to F16. If those keys
+do not arrive, use the learn mode with other keys.
+
+## 14. Coming from Nagas of Azeroth
+
+A script copies the folder and the saved settings (`NagasOfAzeroth.lua` becomes `RazersOfAzeroth.lua`)
+and turns the add-on on for every character that had Nagas of Azeroth on. Run it with WoW closed.
