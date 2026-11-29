@@ -1,4 +1,4 @@
--- Nagas of Azeroth by DinX: its line in the "Addons of Azeroth" minimap list (Hub.lua).
+-- Razers of Azeroth by DinX: its line in the "Addons of Azeroth" minimap list (Hub.lua).
 local ADDON, ns = ...
 
 local f = CreateFrame("Frame")
@@ -15,7 +15,7 @@ f:SetScript("OnEvent", function()
 			shift = function() NoA.Naga:ToggleTest() end,
 			tip = function(tt)
 				local L = NoA.L
-				tt:AddLine(L["Click: Naga map"], 1, 1, 1)
+				tt:AddLine(L["Click: Razer map"], 1, 1, 1)
 				tt:AddLine(L["Right-click: settings"], 1, 1, 1)
 				tt:AddLine(L["Shift-click: test screen"], 1, 1, 1)
 			end,

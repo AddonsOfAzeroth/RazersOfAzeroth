@@ -1,12 +1,15 @@
--- Nagas of Azeroth by DinX: Razer Naga support for the "of Azeroth" family.
--- A bar laid out like your side plate, Shift/Ctrl/Alt pages, a test screen, the
--- Naga map (what every key does) and its export for the website. Your own key
+-- Razers of Azeroth by DinX: Razer support for the "of Azeroth" family (it was
+-- Nagas of Azeroth). The Naga (12, 6 or 2 button side plate) and the Tartarus
+-- (19 keys): a bar laid out like the device, Shift/Ctrl/Alt pages, a test screen,
+-- the key map (what every key does) and its export for the website.
+-- The saved variables keep their old names (NagasOfAzerothDB, NagasOfAzerothCharDB). Your own key
 -- presses only: one press is one cast, the add-on never casts by itself.
 local ADDON, ns = ...
 
 local NoA = CreateFrame("Frame", "NagasOfAzerothCore")
 ns.NoA = NoA
-_G.NagasOfAzeroth = NoA
+_G.RazersOfAzeroth = NoA
+_G.NagasOfAzeroth = NoA -- the old name: Casters and Healers look for it
 
 NoA.version = (C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata)(ADDON, "Version") or "?"
 NoA.modules = {}
@@ -43,7 +46,7 @@ local function merge(dst, src)
 end
 
 function NoA:Print(...)
-	print("|cff69ccf0Nagas of Azeroth|r:", ...)
+	print("|cff69ccf0Razers of Azeroth|r:", ...)
 end
 
 local handlers = {}
@@ -127,7 +130,7 @@ function NoA:SetFramesLocked(locked)
 	self:Fire("SETTINGS", "bars")
 end
 
--- choose a plate: "none", "12", "6" or "2" (the bar follows out of combat)
+-- choose a device: "none", "12", "6" or "2" (Naga side plates) or "tartarus" (the bar follows out of combat)
 function NoA:SetPlate(plate)
 	if not (self.Naga and self.Naga.PLATES[plate]) and plate ~= "none" then return end
 	self.char.plate = plate
@@ -208,11 +211,13 @@ NoA:On("PLAYER_LOGIN", function()
 end)
 
 ---------------------------------------------------------------------------
--- Slash commands: /naga and /noa (Casters forwards /coa naga here)
+-- Slash commands: /razer, and the old /naga and /noa (Casters forwards /coa naga here)
 ---------------------------------------------------------------------------
-SLASH_NAGASOFAZEROTH1 = "/naga"
-SLASH_NAGASOFAZEROTH2 = "/noa"
-SLASH_NAGASOFAZEROTH3 = "/nagasofazeroth"
+SLASH_NAGASOFAZEROTH1 = "/razer"
+SLASH_NAGASOFAZEROTH2 = "/razers"
+SLASH_NAGASOFAZEROTH3 = "/naga"
+SLASH_NAGASOFAZEROTH4 = "/noa"
+SLASH_NAGASOFAZEROTH5 = "/nagasofazeroth"
 SlashCmdList.NAGASOFAZEROTH = function(msg)
 	msg = (msg or ""):lower():match("^%s*(.-)%s*$")
 	local L = NoA.L
@@ -224,9 +229,9 @@ SlashCmdList.NAGASOFAZEROTH = function(msg)
 		NoA.Naga:ToggleTest()
 	elseif msg == "lock" or msg == "unlock" then
 		NoA:SetFramesLocked(msg == "lock")
-		NoA:Print(msg == "lock" and L["Frames locked."] or L["Frames unlocked: drag the Naga bar, type /naga lock when done."])
+		NoA:Print(msg == "lock" and L["Frames locked."] or L["Frames unlocked: drag the Razer bar, type /razer lock when done."])
 	else
-		NoA:Print(L["/naga: settings. /naga map: the Naga map. /naga test: the test screen. /naga unlock: move the bar."])
+		NoA:Print(L["/razer: settings. /razer map: the key map. /razer test: the test screen. /razer unlock: move the bar."])
 	end
 end
 

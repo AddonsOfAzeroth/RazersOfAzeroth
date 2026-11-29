@@ -94,7 +94,7 @@ function M:Cell(layer, i, hover)
 	local cell = { key = key, full = full, label = Nm.PrettyKey(full), button = plate.buttons[i] }
 	local b = Nm.bound[full]
 	if b then
-		local slot = Nm.SLOTS[b.layer] + b.index - 1
+		local slot = Nm:SlotOf(b.layer, b.index)
 		cell.onBar = true
 		cell.bar = Nm.SlotName(slot)
 		cell.barIcon = Nm.SlotIcon(slot)
@@ -186,7 +186,7 @@ function M:Create()
 	f.legend = S:Font(f, 10)
 	f.legend:SetJustifyH("LEFT")
 	f.legend:SetTextColor(unpack(S.colors.muted))
-	f.legend:SetText(L["Blue: Naga bar. Green: Healers hover key (mouse over a frame). Grey: Blizzard key binding. Red: clash."])
+	f.legend:SetText(L["Blue: Razer bar. Green: Healers hover key (mouse over a frame). Grey: Blizzard key binding. Red: clash."])
 	f.testBtn = S:Button(f, L["Test screen"], 120, function() N():OpenTest() end)
 	f.testBtn:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -12, 10)
 	self.frame = f
@@ -244,7 +244,7 @@ function M:Paint()
 	if not f then return end
 	local Nm = N()
 	local plate = Nm:Plate()
-	f.title:SetText(L["Naga map"] .. "  |cff999999" .. Nm.PlateName(NoA.char.plate) .. ", " .. Nm.KeysetName(Nm:Keyset()) .. "|r")
+	f.title:SetText(L["Razer map"] .. "  |cff999999" .. Nm.PlateName(NoA.char.plate) .. ", " .. Nm.KeysetName(Nm:Keyset()) .. "|r")
 	for i, b in ipairs(f.tabs) do
 		b.selected = i == f.layer
 		b:SetBackdropBorderColor(unpack(b.selected and S.colors.accent or { 0, 0, 0, 1 }))
@@ -285,10 +285,10 @@ function M:Paint()
 	local gridH = rows > 0 and rows * (CH + GAP) or 0
 	f.grid:SetSize(gridW, math.max(1, gridH))
 	local status = {}
-	if not plate then status[#status + 1] = L["No side plate chosen: pick one in the Razer Naga settings (/naga)."] end
+	if not plate then status[#status + 1] = L["No device chosen: pick one in the Razer settings (/razer)."] end
 	local H = NoA:Healers()
 	if not H then
-		status[#status + 1] = L["Healers of Azeroth is not loaded: only the Naga bar and Blizzard's bindings show."]
+		status[#status + 1] = L["Healers of Azeroth is not loaded: only the Razer bar and Blizzard's bindings show."]
 	elseif not H.char.hoverKeys then
 		status[#status + 1] = L["Healers of Azeroth's hover keys are off."]
 	end

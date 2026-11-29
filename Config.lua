@@ -103,7 +103,10 @@ end
 local function keysets()
 	local Nm = NoA.Naga
 	local out = {}
-	for _, k in ipairs(Nm.KEYSET_ORDER) do out[#out + 1] = { k, Nm.KeysetName(k) } end
+	for _, k in ipairs(Nm.KEYSET_ORDER) do
+		-- the Tartarus has one standard set (numpad and F13-F16): no separate numpad choice
+		if not (k == "numpad" and NoA.char.plate == "tartarus") then out[#out + 1] = { k, Nm.KeysetName(k) } end
+	end
 	return out
 end
 
@@ -164,9 +167,9 @@ function C:PaintPicture()
 end
 
 function C:Build(p)
-	p:Header("Razer Naga")
-	p:Note(L["Pick the side plate on your Naga. The bar, its key bindings and the pages follow at once (after combat when you are fighting)."])
-	p:Choice(L["Side plate"], plates(), function() return NoA.char.plate end, function(v) NoA:SetPlate(v) end)
+	p:Header("Razer")
+	p:Note(L["Pick your Razer device: a Naga side plate or the Tartarus. The bar, its key bindings and the pages follow at once (after combat when you are fighting)."])
+	p:Choice(L["Device"], plates(), function() return NoA.char.plate end, function(v) NoA:SetPlate(v) end)
 	-- which keys the Synapse buttons send: standard, numpad, or what the learn mode recorded
 	p:Choice(L["Keys"], keysets(), function() return NoA.Naga:Keyset() end, setKeyset)
 	p:Button(L["Learn my buttons"], function()
@@ -174,15 +177,15 @@ function C:Build(p)
 		NoA.Naga:StartLearn()
 	end, 160)
 	p:Gap(4)
-	p:Check(L["Naga bar"], L["A bar laid out like the plate: drag spells on it. The plate's keys press its buttons; a Blizzard binding of the same key waits while the Naga bar is on."], opt("bar"))
+	p:Check(L["Razer bar"], L["A bar laid out like the plate: drag spells on it. The plate's keys press its buttons; a Blizzard binding of the same key waits while the Razer bar is on."], opt("bar"))
 	p:Check("   " .. L["Shift, Ctrl and Alt: extra pages"], L["Set Synapse's Hypershift to send Shift, Ctrl or Alt with the same key: each gives the bar another page of spells."], opt("layers"))
 	p:Check("      " .. L["Shift page"], L["Off by default with numpad keys: with NumLock on, Windows turns Shift + a numpad key into another key, so WoW never sees it."],
 		function() return NoA.Naga:ShiftOn() end,
 		function(v) NoA.char.shiftLayer = v NoA:Fire("SETTINGS", "naga") end)
 	self.shiftNote = p:Note(L["Numpad keys: NumLock turns Shift + Num into other keys, so the Shift page is off. Use Ctrl and Alt in Hypershift."])
-	p:Check(L["Naga key in the rotation hint"], L["Casters of Azeroth: when the suggested spell is on the Naga bar, its key shows big under the hint (e.g. 7 or Shift 7) and that button glows."], opt("rotationKey"))
-	p:Check(L["Block bar-page switching on plate keys"], L["Blizzard binds Shift + 1 to 6 to its action bar pages. On the plate keys those go to the Naga bar's own pages, or do nothing; the rest of your keyboard keeps them."], opt("blockPaging"))
-	p:Note(L["The Naga bar uses action slots 37-48 (Blizzard's Right Bar 2) and, for Shift, Ctrl and Alt, the slots of Blizzard's bars 5, 6 and 7. /naga unlock to drag it."])
+	p:Check(L["Razer key in the rotation hint"], L["Casters of Azeroth: when the suggested spell is on the Razer bar, its key shows big under the hint (e.g. 7 or Shift 7) and that button glows."], opt("rotationKey"))
+	p:Check(L["Block bar-page switching on plate keys"], L["Blizzard binds Shift + 1 to 6 to its action bar pages. On the plate keys those go to the Razer bar's own pages, or do nothing; the rest of your keyboard keeps them."], opt("blockPaging"))
+	p:Note(L["The Razer bar uses action slots 37-48 (Blizzard's Right Bar 2) and, for Shift, Ctrl and Alt, the slots of Blizzard's bars 5, 6 and 7 (the Tartarus: plain 37-48 and 145-151, Ctrl 152-170). /razer unlock to drag it."])
 
 	-- Healers of Azeroth: its hover keys, with the same plate when you like
 	p:Header("Healers of Azeroth")
@@ -208,13 +211,13 @@ function C:Build(p)
 	end
 
 	p:Gap(6)
-	p:Button(L["Naga map"], function() NoA.Map:Open() end, 160)
+	p:Button(L["Razer map"], function() NoA.Map:Open() end, 160)
 	p.y = p.y + 30
 	p:Button(L["Test screen"], function()
 		if SettingsPanel and SettingsPanel:IsShown() and HideUIPanel and not InCombatLockdown() then HideUIPanel(SettingsPanel) end
 		NoA.Naga:OpenTest()
 	end, 160, 184)
-	p:Note(L["Also /naga map and /naga test. The map shows every key per layer; the test screen shows which key arrives."])
+	p:Note(L["Also /razer map and /razer test. The map shows every key per layer; the test screen shows which key arrives."])
 	self:BuildPicture(p)
 end
 
@@ -233,14 +236,14 @@ end
 function C:Register()
 	local panel = CreateFrame("Frame")
 	panel:Hide()
-	panel.name = "Razer Naga"
+	panel.name = "Razer"
 	local p = setmetatable({ frame = panel, y = -16, widgets = {} }, Page)
 	self.page = p
 	self:Build(p)
 	panel:SetScript("OnShow", function() C:Refresh() end)
 	self.panel = panel
 	if Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory then
-		local ok, cat = pcall(Settings.RegisterCanvasLayoutCategory, panel, "Razer Naga")
+		local ok, cat = pcall(Settings.RegisterCanvasLayoutCategory, panel, "Razer")
 		if ok and cat then
 			pcall(Settings.RegisterAddOnCategory, cat)
 			self.category = cat
@@ -266,10 +269,10 @@ function C:CastersPage()
 	if not c then return end
 	c.configPages = type(c.configPages) == "table" and c.configPages or {}
 	for _, d in ipairs(c.configPages) do if d.key == "noa" then return end end
-	table.insert(c.configPages, { key = "noa", label = "Razer Naga", group = "Nagas of Azeroth", build = function(p)
-		p:Header("Razer Naga")
-		p:Note(L["The Razer Naga settings have their own panel now: Esc > Options > AddOns > Razer Naga, or /naga."])
-		p:Button(L["Open the Razer Naga panel"], function()
+	table.insert(c.configPages, { key = "noa", label = "Razer", group = "Razers of Azeroth", build = function(p)
+		p:Header("Razer")
+		p:Note(L["The Razer settings have their own panel now: Esc > Options > AddOns > Razer, or /razer."])
+		p:Button(L["Open the Razer panel"], function()
 			if c.Config and c.Config.frame then c.Config.frame:Hide() end
 			NoA:OpenSettings()
 		end, 220)
