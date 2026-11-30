@@ -218,6 +218,15 @@ function C:Build(p)
 		p:Note(L["Healers of Azeroth is not loaded. With it, the plate keys also cast heals while your mouse is on a group frame."])
 	end
 
+	-- the UI scale of the Addons of Azeroth (the bars and windows here follow it)
+	p:Gap(6)
+	if S:ScaleFromCasters() then
+		p:Note(L["UI scale (all Addons of Azeroth)"] .. ": " .. L["Set in Casters of Azeroth (General)"])
+	else
+		p:Choice(L["UI scale (all Addons of Azeroth)"], S:ScaleChoices(S:UIScale()), function() return S:UIScale() end,
+			function(v) NoA.db.uiScale = v NoA:Fire("SETTINGS", "scale") end)
+		p:Note(L["Like ElvUI's UI scale: every window and bar of our add-ons follows it."])
+	end
 	p:Gap(6)
 	p:Button(L["Razer map"], function() NoA.Map:Open() end, 160)
 	p.y = p.y + 30

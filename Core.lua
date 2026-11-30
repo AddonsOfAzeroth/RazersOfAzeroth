@@ -18,6 +18,7 @@ local accountDefaults = {
 	language = "auto",   -- "auto" follows Casters of Azeroth, else the game
 	font = "roboto",
 	fontOutline = false,
+	uiScale = 1,         -- used when Casters of Azeroth is not loaded
 }
 local charDefaults = {
 	plate = "none",      -- "none", "12" (3 wide x 4 high), "6" (2 x 3) or "2" (mouse 4 above 5)
