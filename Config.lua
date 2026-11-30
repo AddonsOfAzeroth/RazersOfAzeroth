@@ -195,6 +195,22 @@ function C:Build(p)
 	p:Check("   " .. L["Hypershift block (the thumb modifier, key 20)"], L["A second block in the same shape for the Hypershift layer."], tart("hyper"))
 	p:Note(L["Set these keys in Synapse: 01-05 Ctrl+Shift+1 to 5, 06-10 Ctrl+Shift+Q W E R T, 11-15 Ctrl+Shift+A S D F G, 16-19 Ctrl+Shift+Z X C V. Key 20: Hypershift, and in that layer the same keys with Alt+Ctrl+Shift. WoW uses none of these."])
 
+	-- Corsair keyboard: the G-keys, three series of six, each with its own modifier
+	local G = NoA.Corsair
+	local function gset(k)
+		return function() return G.Cfg()[k] end, function(v) G.Cfg()[k] = v NoA:Fire("SETTINGS", "corsair") end
+	end
+	p:Header("Corsair G-keys")
+	p:Note(L["A bar shaped like the G-keys (G1-G18, three wide), in three series of six. Each series sends 1 to 6 with its own modifier. Drag spells, items or macros on it; Shift-drag takes them off."])
+	p:Check(L["Corsair G-key bar"], nil, gset("enabled"))
+	for s = 1, 3 do
+		p:Choice(L["G%d-G%d: modifier"]:format(G.Number(s, 1), G.Number(s, 6)), G.ModChoices(),
+			function() return G.Cfg().mods[s] end,
+			function(v) G.Cfg().mods[s] = v NoA:Fire("SETTINGS", "corsair") end)
+	end
+	p:Note(L["Set these keys in iCUE: G1-G6 the first modifier + 1 to 6, G7-G12 the second + 1 to 6, G13-G18 the third + 1 to 6. The test screen (/razer test) shows what arrives."])
+	p:Note(L["The same keys as the Tartarus? Then use one of the two bars: a key goes to one bar only."])
+
 	-- Healers of Azeroth: its hover keys, with the same plate when you like
 	p:Header("Healers of Azeroth")
 	local H, B = NoA:Healers()

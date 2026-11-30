@@ -128,6 +128,7 @@ function M:Build()
 	local map = { plate = c.plate or "none", keyset = Nm:Keyset(), buttons = {}, updated = time(),
 		class = select(2, UnitClass("player")), layers = {} }
 	self:AddTartarus(map)
+	self:AddCorsair(map)
 	local plate = Nm:Plate()
 	if not plate then return map end
 	for i, n in ipairs(plate.buttons) do
@@ -168,6 +169,27 @@ function M:AddTartarus(map)
 		if next(cells) then t.layers[tostring(layer)] = cells end
 	end
 	map.tartarus = t
+end
+
+-- the Corsair G-key bar in the export, while it is on:
+-- corsair = { mods = { "CTRL-SHIFT-", ... }, layers = { ["1"] = { ["7"] = { bar, barIcon, key } } } }
+-- (layer = series 1-3, the cell key is the G-number "1".."18")
+function M:AddCorsair(map)
+	local G = NoA.Corsair
+	local gc = G and G.Cfg and G.Cfg()
+	if not (gc and gc.enabled) then return end
+	local t = { mods = { gc.mods[1], gc.mods[2], gc.mods[3] }, layers = {} }
+	for _, layer in ipairs(G:Layers()) do
+		local cells = {}
+		for i = 1, G.COUNT do
+			local e = gc.spells[layer] and gc.spells[layer][i]
+			if type(e) == "table" and e.name then
+				cells[tostring(G.Number(layer, i))] = { bar = e.name, barIcon = G.Icon(e), key = G:Key(layer, i) }
+			end
+		end
+		if next(cells) then t.layers[tostring(layer)] = cells end
+	end
+	map.corsair = t
 end
 
 -- write the map to the saved variables (out of combat; at logout always)

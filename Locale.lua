@@ -59,6 +59,13 @@ for k, v in pairs({
 	["Naga side plate"] = "Naga-zijplaat",
 	-- Razer Tartarus
 	["Tartarus bar"] = "Tartarus-balk",
+	-- Corsair G-keys
+	["Corsair G-key bar"] = "Corsair G-toetsenbalk",
+	["G%d-G%d: modifier"] = "G%d-G%d: modifier",
+	["A bar shaped like the G-keys (G1-G18, three wide), in three series of six. Each series sends 1 to 6 with its own modifier. Drag spells, items or macros on it; Shift-drag takes them off."] = "Een balk in de vorm van de G-toetsen (G1-G18, drie breed), in drie reeksen van zes. Elke reeks stuurt 1 tot 6 met een eigen modifier. Sleep er spells, items of macro's op; Shift-slepen haalt ze eraf.",
+	["Set these keys in iCUE: G1-G6 the first modifier + 1 to 6, G7-G12 the second + 1 to 6, G13-G18 the third + 1 to 6. The test screen (/razer test) shows what arrives."] = "Stel deze toetsen in iCUE in: G1-G6 de eerste modifier + 1 tot 6, G7-G12 de tweede + 1 tot 6, G13-G18 de derde + 1 tot 6. Het testscherm (/razer test) toont wat er aankomt.",
+	["The same keys as the Tartarus? Then use one of the two bars: a key goes to one bar only."] = "Dezelfde toetsen als de Tartarus? Gebruik dan een van de twee balken: een toets gaat maar naar een balk.",
+	["Not on the Naga plate (Tartarus, Corsair and other keys):"] = "Niet op de Naga-plaat (Tartarus, Corsair en andere toetsen):",
 	["Ctrl+Shift + key"] = "Ctrl+Shift + toets",
 	["Alt+Ctrl+Shift + key (Hypershift, key 20)"] = "Alt+Ctrl+Shift + toets (Hypershift, toets 20)",
 	["Hypershift block (the thumb modifier, key 20)"] = "Hypershift-blok (de duimmodifier, toets 20)",

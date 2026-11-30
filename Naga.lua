@@ -504,8 +504,11 @@ function N:Suggest(name)
 	local text, btn
 	if cfg().rotationKey and name then
 		text, btn = self:KeyFor(name)
-		-- not on the Naga bar: maybe on the Tartarus bar
-		if not btn and NoA.Tartarus and NoA.Tartarus.KeyFor then text, btn = NoA.Tartarus:KeyFor(name) end
+		-- not on the Naga bar: maybe on a keypad bar (Tartarus, Corsair G-keys)
+		for _, kp in ipairs(NoA.keypads or {}) do
+			if btn then break end
+			text, btn = kp:KeyFor(name)
+		end
 	end
 	if self.glowBtn and self.glowBtn ~= btn then
 		if LBG then LBG.HideOverlayGlow(self.glowBtn) end
@@ -538,6 +541,19 @@ local function withModifiers(key)
 end
 N.WithModifiers = withModifiers
 
+-- a keypad key (Tartarus, Corsair G-keys): what it does; conflict when two keypads want it
+-- (the one bound last gets it: that is the one WoW uses)
+local function keypadWhat(full)
+	local out, n = {}, 0
+	for _, kp in ipairs(NoA.keypads or {}) do
+		local w = kp.Describe and kp:Describe(full)
+		if w then n = n + 1 out[#out + 1] = w end
+	end
+	if n == 0 then return end
+	return table.concat(out, "  |  "), n > 1
+end
+N.KeypadWhat = keypadWhat
+
 -- what a key does right now: { key, label, index (cell on the plate or nil), what, conflict }
 function N:Describe(full)
 	local base, mods = splitKey(full)
@@ -556,13 +572,9 @@ function N:Describe(full)
 			conflict = true
 			what = what .. "  |  " .. L["also %s (the Razer bar wins while it is on)"]:format(bindingName(blizz))
 		end
-	elseif NoA.Tartarus and NoA.Tartarus.bound and NoA.Tartarus.bound[full] then
-		-- a Tartarus key: its button and what is on it
-		local Tt = NoA.Tartarus
-		local tb = Tt.bound[full]
-		local e = Tt.Cfg().spells[tb.layer] and Tt.Cfg().spells[tb.layer][tb.index]
-		what = L["Tartarus %02d"]:format(tb.index) .. (tb.layer == 2 and " (Hypershift)" or "") .. ": "
-			.. (type(e) == "table" and e.name or L["empty slot"])
+	elseif keypadWhat(full) then
+		-- a keypad key (Tartarus, Corsair G-keys): its button and what is on it
+		what, conflict = keypadWhat(full)
 	elseif self.blocked[full] then
 		what = L["nothing (bar paging blocked)"]
 	else
@@ -803,7 +815,7 @@ function N:PaintTest()
 		for _, full in ipairs(list) do lines[#lines + 1] = "|cffff4d4d" .. self:PagingHint(full) .. "|r" end
 	end
 	if #t.offPlate > 0 then
-		lines[#lines + 1] = L["Not on the Naga plate (Tartarus and other keys):"]
+		lines[#lines + 1] = L["Not on the Naga plate (Tartarus, Corsair and other keys):"]
 		for _, d in ipairs(t.offPlate) do lines[#lines + 1] = d.label .. " > " .. d.what end
 	end
 	f.off:SetText(table.concat(lines, "\n"))
