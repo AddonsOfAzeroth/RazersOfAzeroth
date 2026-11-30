@@ -232,3 +232,18 @@ Healers of Azeroth's hover keys do not use the Tartarus (that may come later).
 
 A script copies the folder and the saved settings (`NagasOfAzeroth.lua` becomes `RazersOfAzeroth.lua`)
 and turns the add-on on for every character that had Nagas of Azeroth on. Run it with WoW closed.
+
+## 15. Corsair G-keys
+
+A bar for G1-G18 of a Corsair keyboard, in three series of six (blocks of 3 wide and 2 rows, titled "G1-G6: Ctrl+Shift + 1-6").
+Each series sends 1 to 6 with its own modifier, which you set in iCUE: G1-G6 Ctrl+Shift, G7-G12 Alt+Ctrl+Shift, G13-G18 Alt+Shift
+by default; other choices are Alt+Ctrl, Ctrl, Alt and Shift. Settings: page Razer, "Corsair G-keys": "Corsair G-key bar" (off by
+default) and "G1-G6 / G7-G12 / G13-G18: modifier". Buttons show G1..G18; drag spells, items or macros on them, Shift-drag takes
+one off, nothing can be dropped in combat. The rotation hint shows "G13" and that button glows. The test screen shows
+"Corsair G13: <spell>"; the key map export includes it (map.corsair).
+
+The keys may be the same as the Tartarus keys: then use only one of the two bars, a key goes to one bar only. The test screen
+marks such a key as a conflict.
+
+Keyboard behind a KVM switch: iCUE often doesn't see it there. Use the KVM's USB hub port instead of its keyboard port, or connect
+it directly once, set G1-G18 and save them to the keyboard's onboard (hardware) profile, if it has one.
