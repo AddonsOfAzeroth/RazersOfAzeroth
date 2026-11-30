@@ -13,6 +13,7 @@ Razer support for WoW Forever, by DinX: the Razer Naga side plates, and a bar of
 - **The Razer map** (`/razer map`): what every key does per layer: the Razer bar, Healers of Azeroth's hover heal, or Blizzard's binding; clashes in red.
 - **With Casters of Azeroth**: the rotation hint shows the Razer key of the suggested spell, and that button glows.
 - **With Healers of Azeroth**: the hover keys follow the same Naga plate and keys.
+- **UI scale**: follows the one UI scale of all Addons of Azeroth, like ElvUI's: the slider "UI scale (all Addons of Azeroth)" in Casters of Azeroth (General, 60%-150%); without Casters, the same choice on this add-on's own settings page. Windows stay where they are when the scale changes. Frames you cast from rescale only after combat.
 
 ## Razer Tartarus in Synapse
 
