@@ -247,3 +247,25 @@ marks such a key as a conflict.
 
 Keyboard behind a KVM switch: iCUE often doesn't see it there. Use the KVM's USB hub port instead of its keyboard port, or connect
 it directly once, set G1-G18 and save them to the keyboard's onboard (hardware) profile, if it has one.
+
+## 16. Action bar layouts
+
+`/razer bars` (also `/razer balken`, or the button "Bar layouts" on the Razer panel, header "Action bar layouts") opens a
+suggested layout for Blizzard's action bars: the main bar plus the three extra bars you see, 48 slots in all. It is written to
+the action slots, so it works whatever draws them (Blizzard, ElvUI, Bartender4), and the Naga bar (slots 37-48) gets its share.
+
+How it ranks: rotation spells first (Casters of Azeroth's rotation when it is loaded, else a built-in table per class and spec),
+then groups: shocks, heals, cooldowns, fire/earth/water/air totems, weapon buffs and shields, utility and CC, other, items,
+out of combat. The easiest keys come first: main bar 1-6, then the Naga plate keys, then main bar 7-12, then the other bars.
+
+The preview: a blue border marks a slot that changes (a small icon shows what is there now), "N" marks a Naga plate key,
+a yellow border with "L" a locked slot (right-click: it keeps what is there). Drag or click two slots to swap them.
+"Suggest" makes a new proposal, "Apply" puts it on your bars, "Undo last apply" (or `/razer bars undo`) puts them back.
+Apply and Undo work only out of combat; if a fight starts halfway, it stops and Undo restores the bars. Each apply first saves
+your bars as "Before HH:MM"; the 5 newest of those are kept.
+
+Saved layouts are per character and carry a spec tag ("Raid [Enhancement]"): save my bars, rename, load (into the preview;
+higher ranks learned since are used), delete ("Sure? Click again"). A new spell (not a new rank) gets a small note with a
+free slot: "Place it", "Not now", "Layouts". Setting: "Suggest a place for new spells" (on).
+
+The Tartarus bar and the Corsair G-key bar are not touched. Nothing is cast; actions change only on your click.
