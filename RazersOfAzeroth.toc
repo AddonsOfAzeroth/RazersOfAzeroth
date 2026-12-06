@@ -1,10 +1,10 @@
 ## Interface: 16001
 ## Category: Addons of Azeroth
 ## Title: Razers of Azeroth
-## Notes: Razer support (Naga and Tartarus, and Corsair G-keys): a bar laid out like your device, Shift/Ctrl/Alt pages, a test screen and the key map. One press is one cast.
-## Notes-nlNL: Razer-ondersteuning (Naga en Tartarus, en Corsair G-toetsen): een balk met de indeling van je toestel, Shift/Ctrl/Alt-pagina's, een testscherm en de toetsenkaart. Eén druk is één cast.
+## Notes: Razer support (Naga and Tartarus, and Corsair G-keys): a bar laid out like your device, Shift/Ctrl/Alt pages, a test screen, the key map and suggested action bar layouts. One press is one cast.
+## Notes-nlNL: Razer-ondersteuning (Naga en Tartarus, en Corsair G-toetsen): een balk met de indeling van je toestel, Shift/Ctrl/Alt-pagina's, een testscherm, de toetsenkaart en voorgestelde actiebalkindelingen. Eén druk is één cast.
 ## Author: DinX
-## Version: 0.2.0
+## Version: 0.3.0
 ## IconTexture: Interface\Icons\INV_Gizmo_02
 ## SavedVariables: NagasOfAzerothDB
 ## SavedVariablesPerCharacter: NagasOfAzerothCharDB
@@ -24,5 +24,7 @@ Keypad.lua
 Tartarus.lua
 Corsair.lua
 Map.lua
+Layouts.lua
+LayoutsUI.lua
 Config.lua
 HubEntry.lua

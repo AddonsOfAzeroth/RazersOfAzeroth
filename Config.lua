@@ -211,6 +211,18 @@ function C:Build(p)
 	p:Note(L["Set these keys in iCUE: G1-G6 the first modifier + 1 to 6, G7-G12 the second + 1 to 6, G13-G18 the third + 1 to 6. The test screen (/razer test) shows what arrives."])
 	p:Note(L["The same keys as the Tartarus? Then use one of the two bars: a key goes to one bar only."])
 
+	-- action bar layouts (Layouts.lua): written to the action slots, whatever bar add-on draws them
+	local Ly = NoA.Layouts
+	p:Header(L["Action bar layouts"])
+	p:Note(L["A suggested layout for your 4 action bars (the main bar and three more) and the spec you play: rotation spells on the easiest keys (main bar 1-6 and the Naga keys), the rest in groups further away. You see it first; nothing changes until you click Apply, out of combat. Save, load and undo layouts there too. Also /razer bars."])
+	p:Button(L["Bar layouts"], function()
+		if SettingsPanel and SettingsPanel:IsShown() and HideUIPanel and not InCombatLockdown() then HideUIPanel(SettingsPanel) end
+		Ly:Open()
+	end, 160)
+	p:Check(L["Suggest a place for new spells"], L["When you learn a new spell (not a new rank: the client upgrades those itself), a small note suggests a free slot. It is placed only when you click."],
+		function() return Ly:Cfg().newspells end,
+		function(v) Ly:Cfg().newspells = v end)
+
 	-- Healers of Azeroth: its hover keys, with the same plate when you like
 	p:Header("Healers of Azeroth")
 	local H, B = NoA:Healers()

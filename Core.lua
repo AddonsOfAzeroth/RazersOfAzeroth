@@ -228,11 +228,15 @@ SlashCmdList.NAGASOFAZEROTH = function(msg)
 		NoA.Map:Toggle()
 	elseif msg == "test" then
 		NoA.Naga:ToggleTest()
+	elseif msg == "bars" or msg == "layout" or msg == "layouts" or msg == "balken" then
+		NoA.Layouts:Open()
+	elseif msg == "bars undo" or msg == "balken undo" or msg == "undo" then
+		NoA.Layouts:Undo()
 	elseif msg == "lock" or msg == "unlock" then
 		NoA:SetFramesLocked(msg == "lock")
 		NoA:Print(msg == "lock" and L["Frames locked."] or L["Frames unlocked: drag the Razer bar, type /razer lock when done."])
 	else
-		NoA:Print(L["/razer: settings. /razer map: the key map. /razer test: the test screen. /razer unlock: move the bar."])
+		NoA:Print(L["/razer: settings. /razer map: the key map. /razer test: the test screen. /razer bars: bar layouts (/razer bars undo). /razer unlock: move the bar."])
 	end
 end
 
