@@ -48,6 +48,7 @@ A script copies the folder and the saved settings (`NagasOfAzeroth.lua` becomes 
 - `/razer map`: the Razer map
 - `/razer test`: the test screen
 - `/razer unlock` / `/razer lock`: move the bar
+- `/azeroth unlock` / `/azeroth lock`: without Casters of Azeroth, unlock or lock the frames of all Addons of Azeroth at once (the unlock above does the same then). Not in combat, not saved: after `/reload` everything is locked again. With Casters loaded, Casters' own lock applies, and `/azeroth unlock` unlocks that one.
 - `/razer bars` (or `/razer balken`): action bar layouts; `/razer bars undo`: undo the last apply (out of combat)
 
 ---
@@ -56,7 +57,7 @@ A script copies the folder and the saved settings (`NagasOfAzeroth.lua` becomes 
 
 Razer-ondersteuning voor de Razer Naga (zijplaten met 12, 6 of 2 knoppen) en de Razer Tartarus. Vroeger heette dit **Nagas of Azeroth**. Een Razer-balk met de indeling van je zijplaat, pagina's voor Shift, Ctrl en Alt, een testscherm met "Leer mijn knoppen" en de Razer-kaart. De Tartarus krijgt een **eigen balk** (5, 5, 5 en 4 toetsen, plus een blok voor de Hypershift-laag), zodat Naga en Tartarus tegelijk werken. Zet in Synapse 01–05 op Ctrl+Shift+1 tot 5, 06–10 op Ctrl+Shift+Q W E R T, 11–15 op Ctrl+Shift+A S D F G en 16–19 op Ctrl+Shift+Z X C V; toets 20 is Hypershift, met dezelfde toetsen plus Alt. Het testscherm en de Razer-kaart tonen de Tartarus nog niet; nog niet in het spel getest. Ook de G-toetsen van een Corsair-toetsenbord (G1-G18, drie reeksen van zes, elk 1-6 met een eigen modifier die je in iCUE instelt) krijgen een eigen balk; gebruik niet dezelfde toetsen als de Tartarus. Nieuw: **actiebalkindelingen** (`/razer bars` of `/razer balken`): een voorstel voor je hoofdbalk en drie extra balken, met je rotatie op de makkelijkste toetsen (hoofdbalk 1-6, dan de Naga-toetsen). Je ziet het eerst; Toepassen werkt alleen buiten een gevecht en bewaart je balken eerst als "Voor HH:MM" (`/razer bars undo` zet ze terug). Indelingen bewaren, hernoemen, laden en verwijderen per karakter; een nieuwe spreuk krijgt een briefje met een vrij vakje. De Tartarus- en Corsair-balk blijven zoals ze zijn.
 
-Commando's: `/razer` (of `/razers`; `/naga` en `/noa` werken nog), `/razer map`, `/razer test`, `/razer unlock` / `/razer lock`, `/razer bars` / `/razer bars undo`.
+Commando's: `/razer` (of `/razers`; `/naga` en `/noa` werken nog), `/razer map`, `/razer test`, `/razer unlock` / `/razer lock`, `/azeroth unlock` / `/azeroth lock` (zonder Casters: alle Addons of Azeroth tegelijk), `/razer bars` / `/razer bars undo`.
 
 ---
 Font: Roboto (Apache License 2.0, see `media/LICENSE-Roboto.txt`).
